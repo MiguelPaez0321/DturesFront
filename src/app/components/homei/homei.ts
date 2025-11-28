@@ -1,17 +1,26 @@
-import { Component, Renderer2 } from '@angular/core';
+import { Component, Renderer2, AfterViewInit } from '@angular/core';
 
 @Component({
   selector: 'app-homei',
-  imports: [],
   templateUrl: './homei.html',
-  styleUrl: './homei.css',
+  styleUrls: ['./homei.css'],
 })
-export class Homei {
-constructor(private renderer: Renderer2) { }
+export class Homei implements AfterViewInit {
+
+  constructor(private renderer: Renderer2) {}
 
   ngOnInit() {
-    // Usa Renderer2 para añadir la clase de forma segura
-    // Este estilo 'bg-gradient-primary' hace que el fondo sea azul
-    this.renderer.addClass(document.body, 'bg-gradient-primary');
+    // Quita fondo azul si existe
+    this.renderer.removeClass(document.body, 'bg-gradient-primary');
+  }
+
+  ngAfterViewInit() {
+    const video = document.getElementById('bg-video') as HTMLVideoElement;
+
+    if (video) {
+      video.muted = true;        
+      video.currentTime = 8;     
+      video.play();              
+    }
   }
 }

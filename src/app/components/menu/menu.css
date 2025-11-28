@@ -1,0 +1,143 @@
+
+.sidebar {
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1050;
+  background: linear-gradient(180deg, #1b4f72 0%, #154360 100%);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #5dade2 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #5dade2;
+  border-radius: 10px;
+}
+
+
+.sidebar-brand {
+  padding: 25px 0;
+  font-weight: bold;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #f4f6f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-brand:hover {
+  transform: scale(1.05);
+}
+
+.sidebar-brand-icon i {
+  font-size: 2.5rem;
+  margin-right: 10px;
+  color: #f4f6f7;
+}
+
+
+.sidebar-divider {
+  border-color: rgba(255, 255, 255, 0.15);
+  margin: 12px 0;
+}
+
+
+.nav-item .nav-link {
+  padding: 14px 24px;
+  font-size: 0.95rem;
+  color: #ecf0f1 !important;
+  display: flex;
+  align-items: center;
+  transition: all 0.25s ease-in-out;
+  border-left: 4px solid transparent;
+  border-radius: 8px 0 0 8px;
+}
+
+.nav-item .nav-link i {
+  margin-right: 12px;
+  font-size: 1.2rem;
+  transition: transform 0.25s ease;
+}
+
+
+.nav-item .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-left: 4px solid #f1c40f;
+  color: #ffffff !important;
+  transform: translateX(5px);
+}
+
+.nav-item .nav-link:hover i {
+  transform: rotate(15deg) scale(1.1);
+}
+
+
+.nav-item.active .nav-link {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-left: 4px solid #f39c12;
+  font-weight: bold;
+  color: #fff !important;
+}
+
+
+.nav-item .nav-link.logout {
+  color: #f1948a !important;
+  font-weight: 600;
+}
+
+.nav-item .nav-link.logout:hover {
+  background-color: rgba(241, 148, 138, 0.18);
+  border-left: 4px solid #e74c3c;
+  color: #fff !important;
+  transform: translateX(5px);
+}
+
+
+.sidebar .nav-item.text-center span {
+  display: block;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin: 10px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  text-transform: capitalize;
+  transition: all 0.25s ease;
+}
+
+.sidebar .nav-item.text-center span:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.03);
+}
+
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  #content-wrapper {
+    padding-left: 0;
+  }
+
+  .nav-item .nav-link {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+
+  .sidebar-brand {
+    font-size: 1.1rem;
+  }
+}

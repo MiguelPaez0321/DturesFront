@@ -6,27 +6,50 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.css',
+  styleUrls: ['./login.css'],
 })
 export class Login {
-  constructor(private renderer: Renderer2,
-    private authenticationService: Authentication,
-    private router: Router) { }
 
-  ngOnInit() {
-    // Usa Renderer2 para añadir la clase de forma segura
-    // Este estilo 'bg-gradient-primary' hace que el fondo sea azul
-    this.renderer.addClass(document.body, 'bg-gradient-primary');
-  }
+  errorMsg = ''; 
+
+  constructor(
+    private renderer: Renderer2,
+    private authenticationService: Authentication,
+    private router: Router
+  ) {}
 
   onLogin(form: any): void {
-    this.authenticationService.login(form.value).subscribe(
-      (res) => {
-        localStorage.setItem('accessToken',JSON.parse(JSON.stringify(res)).accessToken);
-        this.router.navigateByUrl('/animal');
+    this.authenticationService.login(form.value).subscribe({
+      next: (res: any) => {
+
+        
+        localStorage.setItem('accessToken', res.accessToken);
+
+        
+        localStorage.setItem('usuarioNombre', res.user.nombre);
+        localStorage.setItem('usuarioCorreo', res.user.correo);
+        localStorage.setItem('usuarioRol', res.user.rol);
+
+        
+        this.router.navigateByUrl('/plan');
+      },
+
+      error: (err) => {
+        this.errorMsg = err.error?.error || 'Error al iniciar sesión';
       }
-    );
+    });
+  }
+
+  goToRegister(event: Event) {
+    event.preventDefault();
+    this.router.navigate(['/register']);    
+  }
+
+  goToHome(event: Event) {
+    event.preventDefault();
+    this.router.navigate(['/']);
   }
 }

@@ -1,0 +1,148 @@
+<!-- Page Wrapper -->
+<div id="wrapper">
+  <app-menu></app-menu>
+
+  <div id="content-wrapper" class="d-flex flex-column">
+    <div id="content">
+
+      <!-- Topbar -->
+      <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 shadow">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item dropdown no-arrow d-flex align-items-center">
+            <!-- Avatar solamente -->
+            <img class="img-profile rounded-circle" src="assets/img/WhatsApp_Image_2025-03-15_at_9.32.51_AM-removebg-preview.png" alt="Usuario">
+          </li>
+        </ul>
+      </nav>
+      <!-- End Topbar -->
+
+      <div class="container-fluid mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1><small>Planes</small></h1>
+          <button class="btn btn-primary" (click)="toggleForm()">
+            {{ editablePlan ? 'Cancelar' : 'Nuevo Plan' }}
+          </button>
+        </div>
+
+        <!-- FORMULARIO CREACION/EDICION PLAN -->
+        <form *ngIf="editablePlan" class="card p-3 mb-4" [formGroup]="planForm" (ngSubmit)="savePlan()">
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label>Nombre</label>
+              <input type="text" class="form-control" formControlName="nombre">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Descripción</label>
+              <input type="text" class="form-control" formControlName="descripcion">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Categoría</label>
+              <select class="form-control" formControlName="categoria">
+                <option value="aventura">Aventura</option>
+                <option value="cultural">Cultural</option>
+                <option value="extremo">Extremo</option>
+                <option value="vacaciones">Vacaciones</option>
+                <option value="gastronomico">Gastronómico</option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Subcategorías (separadas por coma)</label>
+              <input type="text" class="form-control" formControlName="subcategoria">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Pais</label>
+              <input type="text" class="form-control" formControlName="destinoPais">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Región</label>
+              <input type="text" class="form-control" formControlName="destinoRegion">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Ciudades (coma separadas)</label>
+              <input type="text" class="form-control" formControlName="destinoCiudad">
+            </div>
+            <div class="col-md-2 mb-3">
+              <label>Días</label>
+              <input type="number" class="form-control" formControlName="duracionDias">
+            </div>
+            <div class="col-md-2 mb-3">
+              <label>Noches</label>
+              <input type="number" class="form-control" formControlName="duracionNoches">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Fecha Inicio</label>
+              <input type="date" class="form-control" formControlName="fechaInicio">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label>Fecha Fin</label>
+              <input type="date" class="form-control" formControlName="fechaFin">
+            </div>
+            <div class="col-md-2 mb-3">
+              <label>Temporada</label>
+              <select class="form-control" formControlName="temporada">
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+            <div class="col-md-2 mb-3">
+              <label>Precio COP</label>
+              <input type="number" class="form-control" formControlName="precioPorPersona">
+            </div>
+            <div class="col-md-2 mb-3">
+              <label>Estado</label>
+              <select class="form-control" formControlName="estado">
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+                <option value="agotado">Agotado</option>
+                <option value="proximamente">Próximamente</option>
+              </select>
+            </div>
+          </div>
+          <div class="text-center mt-3">
+            <button class="btn btn-success" type="submit">Guardar</button>
+          </div>
+        </form>
+
+        <!-- TABLA PLANES -->
+        <div class="table-responsive">
+          <table class="table table-striped table-sm">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Destino</th>
+                <th>Días/Noches</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let plan of planList">
+                <td>{{plan.nombre}}</td>
+                <td>{{plan.categoria}}</td>
+                <td>{{plan.destino.pais}} / {{plan.destino.region}}</td>
+                <td>{{plan.duracion.dias_totales}} / {{plan.duracion.noches_totales}}</td>
+                <td>{{plan.precio.precio_por_persona | currency:'COP'}}</td>
+                <td>{{plan.estado}}</td>
+                <td>
+                  <button class="btn btn-primary" (click)="editPlan(plan._id)">
+                    <i class="bi bi-pencil-square"></i>
+                  </button>
+                </td>
+                <td>
+                  <button class="btn btn-danger" (click)="deletePlan(plan._id)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

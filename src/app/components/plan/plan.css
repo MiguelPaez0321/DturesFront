@@ -1,0 +1,173 @@
+/* ================================
+   FONDO GLOBAL
+================================ */
+html, body {
+  height: 100%;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================
+   CONTENEDOR GENERAL
+================================ */
+#content-wrapper {
+  background: transparent; /* deja ver el fondo global */
+  min-height: 100vh;
+  padding-left: 250px; /* espacio del sidebar */
+  transition: background 0.3s ease;
+}
+
+/* ================================
+   TOPBAR / NAVBAR SUPERIOR
+================================ */
+.topbar {
+  border-bottom: 1px solid #d0d7de;
+  background: rgba(255, 255, 255, 0.95); /* semitransparente */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.topbar .text-gray-600 {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.img-profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ================================
+   TÍTULOS Y BOTONES
+================================ */
+h1 small {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #0077ff;
+}
+
+/* Botones primarios y guardar */
+.btn-primary, .btn-success {
+  background-color: #0077b6;
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover, .btn-success:hover {
+  background-color: #023e8a;
+  transform: scale(1.05);
+}
+
+/* Botón eliminar */
+.btn-danger {
+  background-color: #d62828;
+  color: #fff;
+  border-radius: 8px;
+  padding: 5px 14px;
+  transition: all 0.25s ease;
+}
+
+.btn-danger:hover {
+  background-color: #a4161a;
+  transform: scale(1.05);
+}
+
+/* ================================
+   FORMULARIO PLANES
+================================ */
+.card {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.card label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.card input,
+.card select {
+  border-radius: 8px;
+  border: 1px solid #ccd1d1;
+  padding: 8px 12px;
+}
+
+.card input:focus,
+.card select:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 6px rgba(0, 119, 182, 0.3);
+}
+
+/* animación al mostrar formulario */
+form.card {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   TABLA PLANES
+================================ */
+.table-responsive {
+  margin-top: 25px;
+}
+
+.table {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.table thead {
+  background: #0077b6;
+  color: #ffffff;
+}
+
+.table thead th {
+  font-weight: 600;
+  padding: 14px;
+  text-align: center;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #f0f4f8;
+}
+
+.table td {
+  padding: 12px;
+  vertical-align: middle;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+  #content-wrapper {
+    padding-left: 0 !important;
+  }
+}
